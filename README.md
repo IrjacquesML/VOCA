@@ -78,7 +78,7 @@ voca_web/
 4. **Accéder au site**
    - URL: `http://localhost/voca_web/`
    - Administration: `http://localhost/voca_web/admin/login`
-   - Identifiants par défaut: `admin` / `admin123`
+   - Identifiants par défaut: `ikovocardc@gmail.com` / `voca@ong.org`
 
 ## 🎯 Fonctionnalités
 

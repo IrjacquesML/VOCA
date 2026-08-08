@@ -41,11 +41,11 @@
 
             <form method="POST" action="<?= BASE_URL ?>index.php?route=admin/login" class="login-form">
                 <div class="form-group">
-                    <label for="username" class="form-label">Nom d'utilisateur ou Email</label>
+                    <label for="username" class="form-label">Email</label>
                     <div class="input-group">
-                        <span class="input-group__icon">👤</span>
-                        <input type="text" id="username" name="username" class="form-control" 
-                               placeholder="Entrez votre nom d'utilisateur ou email" required>
+                        <span class="input-group__icon">📧</span>
+                        <input type="email" id="username" name="username" class="form-control" 
+                               placeholder="Entrez votre email" required autocomplete="username">
                     </div>
                 </div>
                 

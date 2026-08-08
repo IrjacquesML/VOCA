@@ -61,9 +61,9 @@ CREATE TABLE settings (
 );
 
 -- Insertion des données initiales
--- Utilisateur administrateur par défaut (mot de passe: admin123)
+-- Utilisateur administrateur par défaut (email: ikovocardc@gmail.com / mot de passe: voca@ong.org)
 INSERT INTO users (username, email, password_hash, role) VALUES 
-('admin', 'admin@voca.org', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+('ikovocardc', 'ikovocardc@gmail.com', '$2y$10$s5QNzl3nkB8rnQ16.btw0ehh2EdecL.6X1CTZYuWYcFc84bU/x51m', 'admin');
 
 -- Paramètres du site
 INSERT INTO settings (setting_key, setting_value, description) VALUES
