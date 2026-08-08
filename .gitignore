@@ -1,0 +1,24 @@
+# Dependencies / env
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+Public/logs/
+
+# Temp / local health checks
+_health_check.php
+
+# Optional local caches
+node_modules/
+vendor/

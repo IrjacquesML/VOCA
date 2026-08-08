@@ -1,0 +1,91 @@
+# Configuration Apache pour VOCA
+# Active le réécriture d'URL
+RewriteEngine On
+
+# Définit le répertoire de base
+RewriteBase /voca_web/
+
+# Redirige toutes les requêtes vers Public/index.php
+# SAUF si le fichier/répertoire existe réellement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ Public/index.php [QSA,L]
+
+# Sécurité : empêche l'accès direct aux fichiers sensibles
+<Files ~ "^\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<FilesMatch "^(config|database|\.env)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Cache control pour les assets statiques
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# Compression Gzip
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Headers de sécurité
+<IfModule mod_headers.c>
+    # Protection contre le clickjacking
+    Header always set X-Frame-Options DENY
+    
+    # Protection contre le MIME-type sniffing
+    Header always set X-Content-Type-Options nosniff
+    
+    # Protection XSS
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Politique de sécurité de contenu (basic)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self';"
+    
+    # HSTS (uniquement en HTTPS)
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# PHP settings (si PHP est utilisé comme module Apache)
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_value error_reporting E_ALL & ~E_DEPRECATED & ~E_STRICT
+    php_value max_execution_time 30
+    php_value memory_limit 128M
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_flag display_errors Off
+    php_value error_reporting E_ALL & ~E_DEPRECATED & ~E_STRICT
+    php_value max_execution_time 30
+    php_value memory_limit 128M
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
+
+# Empêche l'affichage des erreurs en production
+php_flag display_errors Off
+php_value log_errors On
+php_value error_log logs/php_errors.log

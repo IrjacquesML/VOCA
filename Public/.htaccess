@@ -1,0 +1,23 @@
+# Configuration Apache pour le dossier Public
+# Redirection vers index.php
+
+Options +FollowSymLinks
+
+# Redirection automatique vers index.php
+RewriteEngine On
+RewriteBase /voca_web/Public/
+
+# Ne réécrire que si le fichier/dossier n'existe pas réellement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# Compression Gzip
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE text/html
+</IfModule>
