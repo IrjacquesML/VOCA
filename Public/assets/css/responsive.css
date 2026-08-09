@@ -85,6 +85,72 @@
         grid-template-columns: 1fr;
         gap: var(--spacing-lg);
     }
+
+    .contact__content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .about,
+    .contact,
+    .faq {
+        padding: 2.5rem 0;
+    }
+
+    .about__text h1,
+    .contact__info h1 {
+        font-size: 1.75rem;
+    }
+
+    .about__text h2 {
+        font-size: 1.2rem;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .about__text p,
+    .contact-method p,
+    .contact-method a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .about__sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .sidebar-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-method {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .form,
+    .contact__form {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-control {
+        font-size: 16px;
+    }
+
+    .form .btn {
+        width: 100%;
+    }
+
+    .social-links {
+        flex-wrap: wrap;
+    }
     
     .footer-content {
         grid-template-columns: 1fr;
@@ -244,30 +310,8 @@
     }
 }
 
-/* Mode sombre (optionnel) */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-dark: #FFFFFF;
-        --text-light: #B0B0B0;
-        --background-white: #1A1A1A;
-        --background-light: #2D2D2D;
-        --border-color: #404040;
-    }
-    
-    .header {
-        background: rgba(26, 26, 26, 0.95);
-        backdrop-filter: blur(10px);
-    }
-    
-    .nav-link {
-        color: var(--text-dark);
-    }
-    
-    .nav-link:hover {
-        background: var(--primary-light);
-        color: var(--primary-color);
-    }
-}
+/* Mode sombre désactivé : le site VOCA reste en thème clair
+   (évite un fond noir sur iPhone / Android en mode sombre système) */
 
 /* Hauteur réduite pour mobile en mode paysage */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -289,6 +333,21 @@
     }
 }
 
+@media (max-width: 480px) {
+    .about__text h1,
+    .contact__info h1 {
+        font-size: 1.5rem;
+    }
+
+    .sidebar-stat__number {
+        font-size: 1.35rem;
+    }
+
+    .form {
+        padding: 1rem;
+    }
+}
+
 /* Tablettes */
 @media (min-width: 769px) and (max-width: 1024px) {
     .stats__grid {
@@ -305,6 +364,10 @@
     
     .about__content {
         grid-template-columns: 1.5fr 1fr;
+    }
+
+    .contact__content {
+        grid-template-columns: 1fr 1fr;
     }
 }
 

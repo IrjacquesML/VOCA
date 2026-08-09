@@ -54,7 +54,7 @@
                     </div>
                 <?php endif; ?>
                 
-                <form method="POST" action="/contact" class="form">
+                <form method="POST" action="<?= BASE_URL ?>index.php?route=contact" class="form">
                     <input type="hidden" name="csrf_token" value="<?= $this->generateCSRFToken() ?>">
                     
                     <div class="form-group">

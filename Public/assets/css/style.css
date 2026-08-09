@@ -660,7 +660,8 @@ a:hover {
 /* Mise en page de la page article (lecture confortable) */
 .article {
     padding: var(--spacing-xl) 0 var(--spacing-xxl);
-    background: var(--background-light);
+    background: #F8F9FA;
+    color: #1A1A1A;
 }
 
 .article__content {
@@ -671,6 +672,7 @@ a:hover {
 
 .article__main {
     max-width: 800px;
+    min-width: 0;
 }
 
 .article__header-simple {
@@ -678,22 +680,24 @@ a:hover {
 }
 
 .article__title-simple {
-    font-size: 2.2rem;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
     line-height: 1.2;
     font-weight: 700;
     margin: var(--spacing-sm) 0 var(--spacing-md);
-    color: var(--text-dark);
+    color: #1A1A1A;
+    overflow-wrap: anywhere;
 }
 
 .article__excerpt {
     font-size: 1.05rem;
-    color: var(--text-light);
+    color: #666666;
     margin-bottom: var(--spacing-md);
 }
 
 .article__body--formatted {
     font-size: 1rem;
     line-height: 1.8;
+    color: #333333;
 }
 
 .article__body--formatted p {
@@ -1271,21 +1275,44 @@ a:hover {
 
 .about__content {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--spacing-xl);
 }
 
-.about__text h2 {
-    font-size: 2rem;
-    margin-bottom: var(--spacing-md);
-    color: var(--text-dark);
+@media (min-width: 992px) {
+    .about__content {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.about__text h1,
+.about__text h2,
+.about__text h3 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.about__text p {
+    overflow-wrap: anywhere;
 }
 
 .values {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: 1fr;
     gap: var(--spacing-lg);
     margin-top: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+    .values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.about__text h2 {
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-dark);
 }
 
 .value {
@@ -1415,8 +1442,14 @@ a:hover {
 
 .contact__content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--spacing-xl);
+}
+
+@media (min-width: 992px) {
+    .contact__content {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 .contact__methods {
@@ -1429,11 +1462,13 @@ a:hover {
     display: flex;
     gap: var(--spacing-md);
     align-items: flex-start;
+    min-width: 0;
 }
 
 .contact-method__icon {
     font-size: 2rem;
-    min-width: 60px;
+    min-width: 48px;
+    flex-shrink: 0;
 }
 
 .contact-method h3 {
@@ -1441,8 +1476,26 @@ a:hover {
     color: var(--text-dark);
 }
 
-.contact-method p {
+.contact-method p,
+.contact-method a {
     color: var(--text-light);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.contact-method a {
+    color: var(--primary-color);
+    display: inline-block;
+    max-width: 100%;
+}
+
+.contact__form,
+.contact__info,
+.about__text,
+.about__sidebar {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
 }
 
 .contact__social {
@@ -1474,10 +1527,14 @@ a:hover {
     padding: var(--spacing-lg);
     border-radius: var(--border-radius-lg);
     box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .form-group {
     margin-bottom: var(--spacing-md);
+    min-width: 0;
 }
 
 .form-label {
@@ -1489,9 +1546,13 @@ a:hover {
 
 .form-control {
     width: 100%;
+    max-width: 100%;
     padding: var(--spacing-sm);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    box-sizing: border-box;
+    font-size: 16px; /* évite le zoom auto iOS */
+}
     font-size: 1rem;
     transition: border-color 0.3s ease;
 }
@@ -1799,10 +1860,84 @@ a:hover {
     .about__content,
     .contact__content {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
     
     .about__sidebar {
         position: static;
+        width: 100%;
+    }
+
+    .about,
+    .contact,
+    .faq {
+        padding: 2.5rem 0;
+    }
+
+    .about__text h1,
+    .contact__info h1 {
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+
+    .about__text h2,
+    .contact__info h2 {
+        font-size: 1.2rem;
+        line-height: 1.35;
+    }
+
+    .about__text p,
+    .contact__info > p {
+        font-size: 1rem;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .value {
+        padding: 1rem;
+    }
+
+    .sidebar-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .sidebar-stat__number {
+        font-size: 1.5rem;
+    }
+
+    .contact-method {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+        padding: 1rem;
+    }
+
+    .contact-method__icon {
+        min-width: 0;
+        margin-bottom: 0.25rem;
+    }
+
+    .contact__social .social-links,
+    .social-links {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .form {
+        padding: 1.25rem;
+    }
+
+    .form .btn,
+    .contact__form .btn {
+        width: 100%;
+    }
+
+    .faq-question {
+        font-size: 1rem;
+        padding-right: 1.5rem;
     }
     
     .stats__grid {
